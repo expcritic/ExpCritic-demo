@@ -15,8 +15,10 @@
     <article>
       <div class="container pt-5 mt-5 shadow-lg p-5 mb-5 bg-white rounded">
         <div class="text-center">
-          <h2>ExpCritic:</h2>
-          <h3>A Human-Aligned Judge Model for Speech Expressiveness via Bidirectional Synthetic Preference Augmentation</h3>
+          <h2>
+            ExpCritic: A Human-Aligned Judge Model for Speech Expressiveness<br>
+            via Bidirectional Synthetic Preference Augmentation
+          </h2>
           <p>Anonymous ACL submission</p>
         </div>
         <p><b>Abstract</b> Reinforcement learning (RL) post-training can effectively align text-to-speech with human preferences, yet extending it to speech expressiveness leaves two open questions: can we automatically construct expressiveness preferences to augment human annotations, thereby training a reliable judge, and can we deploy such a judge as a reward model to guide RL post-training? To answer both questions, we introduce <b>ExpCritic</b>, a human-aligned expressiveness judge trained via <b>bidirectional synthetic preference augmentation</b>. We first design a bidirectional synthesis pipeline that resynthesizes flat utterances into expressive ones and vice versa while preserving text and timbre, forming clean contrastive pairs without extra labeling. Augmenting human annotations with these synthetic pairs, we fine-tune an audio large language model via pairwise modeling, reaching 82.25% AUC (+7.14% over the best baseline) on ExpCritic-Eval and generalizing well across related perceptual tasks. Finally, deploying ExpCritic as a reward model for GRPO in CosyVoice 3 yields 59.2%–76.5% human expressiveness win rates on SeedTTS-Eval while keeping content accuracy and speaker timbre comparable.</p>
@@ -28,6 +30,7 @@
           <li class="ms-5"><a href="#english">EN (English, 25 samples)</a></li>
           <li class="ms-5"><a href="#hardcase">ZH-hard (Hardcase, 10 samples)</a></li>
         </ul>
+        <p>This demo and all audio samples are provided for <strong>research purposes only</strong>.</p>
       </div>
 
       <div class="container pt-5 mt-5 shadow-lg p-5 mb-5 bg-white rounded">

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/custom.css">
+  <link rel="stylesheet" href="css/normalize.css">
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <title>ExpCritic — Audio Samples</title>
+</head>
+<body>
+<div class="container">
+  <header role="banner"></header>
+  <main role="main">
+    <article>
+      <div class="container pt-5 mt-5 shadow-lg p-5 mb-5 bg-white rounded">
+        <div class="text-center">
+          <h2>ExpCritic:</h2>
+          <h3>A Human-Aligned Judge Model for Speech Expressiveness via Bidirectional Synthetic Preference Augmentation</h3>
+          <p>Anonymous ACL submission</p>
+        </div>
+        <p><b>Abstract</b> Reinforcement learning (RL) post-training can effectively align text-to-speech with human preferences, yet extending it to speech expressiveness leaves two open questions: can we automatically construct expressiveness preferences to augment human annotations, thereby training a reliable judge, and can we deploy such a judge as a reward model to guide RL post-training? To answer both questions, we introduce <b>ExpCritic</b>, a human-aligned expressiveness judge trained via <b>bidirectional synthetic preference augmentation</b>. We first design a bidirectional synthesis pipeline that resynthesizes flat utterances into expressive ones and vice versa while preserving text and timbre, forming clean contrastive pairs without extra labeling. Augmenting human annotations with these synthetic pairs, we fine-tune an audio large language model via pairwise modeling, reaching 82.25% AUC (+7.14% over the best baseline) on ExpCritic-Eval and generalizing well across related perceptual tasks. Finally, deploying ExpCritic as a reward model for GRPO in CosyVoice 3 yields 59.2%–76.5% human expressiveness win rates on SeedTTS-Eval while keeping content accuracy and speaker timbre comparable.</p>
+        <p><b>Contents</b></p>
+        <ul>
+          <li><a href="#overview">Overview of our work</a></li>
+          <li><a href="#audio-samples">Audio Samples</a></li>
+          <li class="ms-5"><a href="#chinese">ZH (Chinese, 25 samples)</a></li>
+          <li class="ms-5"><a href="#english">EN (English, 25 samples)</a></li>
+          <li class="ms-5"><a href="#hardcase">ZH-hard (Hardcase, 10 samples)</a></li>
+        </ul>
+      </div>
+
+      <div class="container pt-5 mt-5 shadow-lg p-5 mb-5 bg-white rounded">
+        <h2 id="overview" style="text-align: center;">Overview of our work</h2>
+        <p style="text-align: center;">
+          <img src="assets/images/main_fig.png" height="500" width="1000" alt="ExpCritic method overview">
+        </p>
+        <p style="text-align: center;"><b>Figure 2.</b> Overview of our work. (a) Hybrid preference supervision combines human-annotated and bidirectional synthetic pairs (Sec. 2.1). (b) ExpCritic learns to rank paired recordings by expressiveness (Sec. 2.2). (c) The ExpCritic score complements the content reward in CosyVoice 3 GRPO post-training (Sec. 2.3).</p>
+      </div>
+
+      <div class="container pt-4 mt-5 shadow-lg p-5 mb-5 bg-white rounded">
+        <h2 id="audio-samples" style="text-align: center;">Audio Samples</h2>
+        <p>
+            Below are 60 test cases from <b>SeedTTS-Eval</b> (<a href="#chinese">25 <b>ZH</b></a>, <a href="#english">25 <b>EN</b></a>, and <a href="#hardcase">10 <b>ZH-hard</b></a>), comparing the base <b>CosyVoice 3</b> model with variants post-trained via GRPO under different reward settings:
+        </p>
+        <ul>
+          <li><b>Prompt</b>: Reference speech recording used as the prompt for both the language model (LM) and flow-matching (FM) module.</li>
+          <li><b>Base (Step 0)</b>: Pretrained CosyVoice 3 checkpoint prior to RL post-training.</li>
+          <li><b>Content + ExpCritic (Ours)</b>: CosyVoice 3 post-trained with the content reward and our ExpCritic reward.</li>
+          <li><b>Content only / Other Reward Baselines</b>: CosyVoice 3 post-trained with the content reward alone or paired with SpeechJudge-BTRM, Audiobox CE/CU, or DeEAR Expressive Scorer.</li>
+        </ul>
+      </div>
+
+      <div class="container pt-5 mt-5 shadow-lg p-5 mb-5 bg-white rounded">
+        <h2 id="chinese" style="text-align: center;">ZH — Chinese (25 Samples)</h2>
+        <div class="table-responsive pt-3">
+          <div style="overflow-x: auto; position: relative;">
+            <table class="table table-hover pt-2" style="table-layout: fixed; width: 100%; min-width: 1200px;" data-subset="zh"></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="container pt-5 mt-5 shadow-lg p-5 mb-5 bg-white rounded">
+        <h2 id="english" style="text-align: center;">EN — English (25 Samples)</h2>
+        <div class="table-responsive pt-3">
+          <div style="overflow-x: auto; position: relative;">
+            <table class="table table-hover pt-2" style="table-layout: fixed; width: 100%; min-width: 1200px;" data-subset="en"></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="container pt-5 mt-5 shadow-lg p-5 mb-5 bg-white rounded">
+        <h2 id="hardcase" style="text-align: center;">ZH-hard — Hardcase (10 Samples)</h2>
+        <div class="table-responsive pt-3">
+          <div style="overflow-x: auto; position: relative;">
+            <table class="table table-hover pt-2" style="table-layout: fixed; width: 100%; min-width: 1200px;" data-subset="hard_zh"></table>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+</div>
+<script src="assets/samples.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

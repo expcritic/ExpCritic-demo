@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="css/custom.css">
+  <link rel="stylesheet" href="css/custom.css?v=2">
   <link rel="stylesheet" href="css/normalize.css">
   <link href="css/bootstrap.min.css" rel="stylesheet">
   <title>ExpCritic — Audio Samples</title>
@@ -26,8 +26,8 @@
         <ul>
           <li><a href="#overview">Overview of our work</a></li>
           <li><a href="#audio-samples">Audio Samples</a></li>
-          <li class="ms-5"><a href="#chinese">ZH (Chinese, 25 samples)</a></li>
-          <li class="ms-5"><a href="#english">EN (English, 25 samples)</a></li>
+          <li class="ms-5"><a href="#chinese">ZH (Chinese, 24 samples)</a></li>
+          <li class="ms-5"><a href="#english">EN (English, 24 samples)</a></li>
           <li class="ms-5"><a href="#hardcase">ZH-hard (Hardcase, 10 samples)</a></li>
         </ul>
         <p>This demo and all audio samples are provided for <strong>research purposes only</strong>.</p>
@@ -43,8 +43,14 @@
 
       <div class="container pt-4 mt-5 shadow-lg p-5 mb-5 bg-white rounded">
         <h2 id="audio-samples" style="text-align: center;">Audio Samples</h2>
+        <aside class="use-notice" aria-label="Responsible Use">
+          <strong>Responsible Use.</strong> These fixed audio samples are for research only.
+          The Prompt column contains reference recordings. All other audio columns contain synthetic speech generated from the target text.
+          The synthetic speech does not represent statements or endorsements by the reference speakers.
+          Do not use these recordings to impersonate anyone, mislead listeners, or clone voices without permission.
+        </aside>
         <p>
-            Below are 60 test cases from <b>SeedTTS-Eval</b> (<a href="#chinese">25 <b>ZH</b></a>, <a href="#english">25 <b>EN</b></a>, and <a href="#hardcase">10 <b>ZH-hard</b></a>), comparing the base <b>CosyVoice 3</b> model with variants post-trained via GRPO under different reward settings:
+            Below are 58 test cases from <b>SeedTTS-Eval</b> (<a href="#chinese">24 <b>ZH</b></a>, <a href="#english">24 <b>EN</b></a>, and <a href="#hardcase">10 <b>ZH-hard</b></a>), comparing the base <b>CosyVoice 3</b> model with variants post-trained via GRPO under different reward settings:
         </p>
         <ul>
           <li><b>Prompt</b>: Reference speech recording used as the prompt for both the language model (LM) and flow-matching (FM) module.</li>
@@ -55,7 +61,7 @@
       </div>
 
       <div class="container pt-5 mt-5 shadow-lg p-5 mb-5 bg-white rounded">
-        <h2 id="chinese" style="text-align: center;">ZH — Chinese (25 Samples)</h2>
+        <h2 id="chinese" style="text-align: center;">ZH — Chinese (24 Samples)</h2>
         <div class="table-responsive pt-3">
           <div style="overflow-x: auto; position: relative;">
             <table class="table table-hover pt-2" style="table-layout: fixed; width: 100%; min-width: 1200px;" data-subset="zh"></table>
@@ -64,7 +70,7 @@
       </div>
 
       <div class="container pt-5 mt-5 shadow-lg p-5 mb-5 bg-white rounded">
-        <h2 id="english" style="text-align: center;">EN — English (25 Samples)</h2>
+        <h2 id="english" style="text-align: center;">EN — English (24 Samples)</h2>
         <div class="table-responsive pt-3">
           <div style="overflow-x: auto; position: relative;">
             <table class="table table-hover pt-2" style="table-layout: fixed; width: 100%; min-width: 1200px;" data-subset="en"></table>
@@ -83,7 +89,7 @@
     </article>
   </main>
 </div>
-<script src="assets/samples.js"></script>
-<script src="js/site.js"></script>
+<script src="assets/samples.js?v=2"></script>
+<script src="js/site.js?v=2"></script>
 </body>
 </html>

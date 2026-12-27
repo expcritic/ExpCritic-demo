@@ -40,6 +40,33 @@ li {
     margin-left: 0.7em;
 }
 
+.use-notice {
+  margin: 1rem 0;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid #5277a0;
+  background: #f3f7fc;
+  color: #263c4c;
+  line-height: 1.55;
+}
+
+/* On phones, let the text column scroll away so the audio labels stay readable. */
+@media (min-width: 576px) {
+  table[data-subset] tr > :first-child {
+    position: sticky;
+    left: 0;
+  }
+}
+
+.audio-kind {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: #465e77;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
 .table-expcritic {
     --bs-table-bg: #edf4ff;
     --bs-table-hover-bg: #e4eeff;

@@ -9,16 +9,24 @@
     ["cu", "Content + Audiobox CU"],
     ["deear", "Content + DeEAR Expressive Scorer"]
   ];
+  const audioKind = key => key === "prompt" ? "Reference" : "Synthetic";
   const samples = window.EXPCRITIC_SAMPLES;
   for (const table of document.querySelectorAll("table[data-subset]")) {
     const head = table.createTHead();
     const header = head.insertRow();
-    for (const [key, title] of [[null, "Text"], ...columns]) {
+    for (const [key, title] of [[null, "Target Text"], ...columns]) {
       const cell = document.createElement("th");
+      cell.scope = "col";
       cell.textContent = title;
+      if (key) {
+        const kind = document.createElement("span");
+        kind.className = "audio-kind";
+        kind.textContent = audioKind(key);
+        cell.prepend(kind);
+      }
       cell.style.cssText = key === null
-        ? "width: 220px; vertical-align: middle; text-align: center; position: sticky; left: 0; background-color: white; z-index: 2;"
-        : "vertical-align: middle; text-align: center; width: 200px;";
+        ? "width: 220px; vertical-align: middle; text-align: center; background-color: white; z-index: 2;"
+        : "vertical-align: top; text-align: center; width: 200px;";
       if (key === "expcritic") {
         cell.classList.add("table-expcritic");
       }
@@ -34,7 +42,7 @@
     for (const sample of samples.filter(item => item.subset === table.dataset.subset)) {
       const row = body.insertRow();
       const text = row.insertCell();
-      text.style.cssText = "width: 220px; vertical-align: middle; text-align: center; position: sticky; left: 0; background-color: white; z-index: 1;";
+      text.style.cssText = "width: 220px; vertical-align: middle; text-align: center; background-color: white; z-index: 1;";
       text.textContent = sample.target_text;
       for (const [key, title] of columns) {
         const cell = row.insertCell();
@@ -46,7 +54,7 @@
         audio.controls = true;
         audio.preload = "none";
         audio.style.width = "190px";
-        audio.setAttribute("aria-label", title);
+        audio.setAttribute("aria-label", audioKind(key) + " audio, " + title);
         const source = document.createElement("source");
         source.src = sample.audio[key];
         source.type = "audio/wav";
